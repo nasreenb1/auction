@@ -56,6 +56,13 @@ kbd{border:1px solid var(--g2);border-bottom-width:2px;border-radius:6px;padding
 @keyframes glow{50%{box-shadow:0 0 28px rgba(255,214,120,.55)}}@keyframes bump{0%{transform:scale(1.22)}100%{transform:none}}@keyframes blink{50%{opacity:.55}}@keyframes rise{from{opacity:0;transform:translateY(8px)}}@keyframes fade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:820px){.row3,.act,.hg{grid-template-columns:1fr}.lb{flex-wrap:wrap}.lb .t{flex:1 1 30%}}
+.pill.st{color:#e3b3aa}.pill.st.on{color:var(--g);border-color:rgba(230,192,104,.55);background:rgba(230,192,104,.08)}
+.tm.win{background:linear-gradient(#f4d98f,#c39640);color:#4d100d;border-color:#fff2c4}.tm.win small,.tm.win .no{color:#4d100d;border-color:#4d100d}
+.soldc{text-align:center;padding:clamp(28px,5vw,64px) clamp(34px,8vw,130px);border-radius:26px;background:linear-gradient(#faf7ee,#e9dfc5);color:var(--ink);max-width:94vw;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 80px rgba(230,192,104,.25),inset 0 0 0 9px #f6f3ea,inset 0 0 0 10px rgba(136,39,32,.5);animation:stamp .6s cubic-bezier(.2,1.5,.4,1)}
+.soldc .k{font-size:clamp(18px,2.6vw,34px);color:var(--r);letter-spacing:.55em;margin-right:-.55em}.soldc .who{font-size:clamp(60px,12vw,160px);font-weight:700;line-height:1.05;margin:6px 0}
+.soldc .amt{font-size:clamp(36px,6.5vw,88px);font-weight:700;color:#a6761a;line-height:1}.soldc .sb{font-size:clamp(13px,1.5vw,20px);opacity:.8;margin-top:14px;letter-spacing:.12em}
+.soldc .rule{height:1px;margin:22px auto 0;width:60%;background:linear-gradient(90deg,transparent,var(--r),transparent)}
+@keyframes stamp{from{transform:scale(1.6) rotate(-5deg);opacity:0}}
 </style><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body>
 <div id="app"></div><div id="toast"></div>
 <script>
@@ -72,7 +79,7 @@ const Q=[
 {g:"Gallery 4 · The Race to the Mountain",d:"EASY",v:300,q:"Why did Ralph suggest making a fire on top of the mountain?",a:"To create smoke so that passing ships could notice them."},
 {g:"Gallery 4 · The Race to the Mountain",d:"HARD",v:800,q:"What did Piggy think about the other boys’ behaviour? Why?",a:"He thought they were childish because they rushed towards the mountain without listening to Ralph or planning carefully.",ev:"Evidence: “Acting like a crowd of kids!”"},
 {g:"Final Challenge · All Galleries",d:"HARD",v:800,q:"Which statement best summarises the entire reading passage?",ch:["A. The boys explore the island to discover new animals.","B. Ralph and Jack work together without any disagreements.","C. The boys struggle with fear, leadership and the hope of being rescued.","D. The boys successfully escape from the island by making a fire."],a:"C. The boys struggle with fear, leadership and the hope of being rescued."}];
-let N=6;const MAXN=10,START=100,SEC=30,$=s=>document.querySelector(s),num=x=>Math.max(0,Math.floor(+x||0)),fmt=n=>n.toLocaleString('en-US');
+let N=6;const MAXN=10,START=50,SEC=30,$=s=>document.querySelector(s),num=x=>Math.max(0,Math.floor(+x||0)),fmt=n=>n.toLocaleString('en-US');
 const I={vol:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9c1.6 1.6 1.6 4.4 0 6"/></svg>',mute:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>',fs:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',gavel:'<svg class="ic" viewBox="0 0 24 24"><path d="M13 4l7 7-3 3-7-7zM9.5 9.5L3 16l5 5 6.5-6.5M4 21h9"/></svg>'};
 let helpOn=false,bumpK='',bumpT=0;
 const STEP={lobby:"รอทีมเข้า · ปรับจำนวนทีมด้วย + / − แล้วกด Enter เพื่อเริ่มเกม",ready:"กด Enter เพื่อแสดงโจทย์และเปิดประมูล",bid:"กำลังประมูล · กด Enter เพื่อปิดประมูล หรือรอเวลาหมด",closed:"ปิดประมูลแล้ว · กด Enter เพื่อเฉลย",ans:"เลือกทีมด้วยเลข แล้วกด X ถูก หรือ Z ผิด · จากนั้นกด Enter ไปข้อต่อไป",end:"จบเกม"};
@@ -81,6 +88,12 @@ function helpHTML(){return`<div class="ov" onclick="toggleHelp()"><div class="ca
 function toggleHelp(){helpOn=!helpOn;render()}
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
 function bumped(){const k=S.cur?S.cur.t+':'+S.cur.a:'';if(k!==bumpK){bumpK=k;bumpT=Date.now()}return Date.now()-bumpT<900}
+function sig(on){return`<svg class="ic sg" viewBox="0 0 24 24" style="width:1.35em"><path d="M5 19v-4M10 19v-8M15 19V7M20 19V3" ${on?'':'opacity=".35"'}/>${on?'':'<path d="M3 4l18 16"/>'}</svg>`}
+const STAGE={lobby:'Lobby',ready:'Standby',bid:'Bidding',closed:'Sold',ans:'Answer',end:'Final'};
+let soldQ=-1,soldUntil=0;
+function soldHTML(){if(S.st!=='closed')return'';if(soldQ!==S.q){soldQ=S.q;soldUntil=Date.now()+5200;setTimeout(render,5300);beep(240,.45)}if(Date.now()>=soldUntil)return'';
+ const w=S.cur,mine=!isHost&&w&&w.t===me;
+ return`<div class="ov" onclick="soldUntil=0;render()"><div class="soldc"><div class="cz k">${w?'Sold':'No bids'}</div>${w?`<div class="who">Team ${w.t}</div><div class="amt">${fmt(w.a)} IC</div><div class="cz sb">${mine?'ทีมของคุณชนะการประมูล · เตรียมตอบ':'ชนะการประมูลข้อนี้'}</div>`:`<div class="who" style="font-size:clamp(26px,4vw,52px)">ไม่มีทีมใดประมูลข้อนี้</div>`}<div class="rule"></div><div class="cz sb">${I.gavel} Question ${S.q+1}</div></div></div>`}
 let S={q:0,st:'lobby',b:{},cur:null,bal:Array(12).fill(1000),sel:0,msg:'',p:0},end=0,pl=0,isHost=true,room=null,me=0,hist=[],pend=0,snd=true,lastG=null,tT=0;
 function beep(f=660,d=.12){if(!snd)return;try{const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}catch(e){}}
 function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(tT);tT=setTimeout(()=>e.className='',2600)}
@@ -115,7 +128,7 @@ function myBid(){const a=pend||Math.max(START,base()+50);if(isHost)return;if(!sc
 /* ---------- render ---------- */
 function renderHost(){const q=Q[S.q],st=S.st,show=st==='bid'||st==='closed'||st==='ans',lead=S.cur?S.cur.t:0;
  let h=`<header><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E6C068" stroke-width="1.4"><path d="M12 22c0-6 1-9 3-13M12 9c-3-4-7-3-9-1M12 9c1-4 5-6 9-4M12 9c-1-3-3-6-6-6M12 9c3-2 6-1 8 2M4 22h16"/></svg><h1 class="cz">The Island Auction</h1><i>· Lord of the Flies Reading Challenge</i><span class="sp"></span>
- <span class="pill">Question ${S.q+1} / ${Q.length}</span><button class="pill" aria-label="Sound" onclick="snd=!snd;render()">${snd?I.vol:I.mute}</button><button class="pill" aria-label="Fullscreen" onclick="toggleFs()">${I.fs}</button><button class="pill cz" style="font-size:.72em" onclick="toggleHelp()">? Guide</button><span class="pill cz" style="font-size:.7em;cursor:default"><i class="dot ${room?'ok':''}"></i>Host${room?'':' · Offline'}</span></header>`;
+ <span class="pill cz" style="font-size:.72em;cursor:default">${S.p&&S.st==='bid'?'Paused':STAGE[S.st]||''}</span><span class="pill">Question ${S.q+1} / ${Q.length}</span><button class="pill" aria-label="Sound" onclick="snd=!snd;render()">${snd?I.vol:I.mute}</button><button class="pill" aria-label="Fullscreen" onclick="toggleFs()">${I.fs}</button><button class="pill cz" style="font-size:.72em" onclick="toggleHelp()">? Guide</button><span class="pill cz st ${room?'on':''}" style="font-size:.72em;cursor:default">${sig(room)}${room?'Live · '+Object.keys(owner).length+' / '+N+' teams':'Offline'}</span></header>`;
  if(st==='wait'||(!isHost&&!lastG))h+=`<div class="card qbox" style="background:none;color:var(--c);border:0;outline:0"><h2>${room?'Waiting for the host…':'กำลังเชื่อมต่อ…'}</h2></div>`;
  else if(st==='lobby'){h+=`<div class="qbox"><h2 class="cz" style="letter-spacing:.1em">Team Registration</h2><div style="font-size:1.4em">${isHost?'รอดูจำนวนทีมหน้างาน แล้วกด + / − ปรับจำนวนทีม จากนั้นกด Enter เพื่อเริ่มเกม':'รอครูเริ่มเกม · เลือกทีมของคุณด้านล่าง'}</div><div class="big" style="color:var(--r)">${N} TEAMS</div>${isHost?'<div><button class="btn" onclick="setN(N-1)">−</button> <button class="btn" onclick="setN(N+1)">+</button></div>':''}</div>`}
  else if(st==='end'){const o=S.bal.slice(0,N).map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]);h+=`<div class="qbox"><h2 class="cz" style="letter-spacing:.1em">Game Over</h2><h2 style="color:var(--r)">Team ${o[0][1]} wins · ${fmt(o[0][0])} IC</h2></div>`}
@@ -125,20 +138,20 @@ function renderHost(){const q=Q[S.q],st=S.st,show=st==='bid'||st==='closed'||st=
  <div class="row3"><div class="card box"><div class="cream"><div class="cz" style="font-size:.8em">Starting bid</div><div class="big">${START} IC</div></div></div>
  <div class="card box"><div class="cz" style="font-size:.85em">${st==='closed'||st==='ans'?'Winning bid':'Current bid'}</div><div class="big gold ${bumped()?'bump':''}">${S.cur?fmt(S.cur.a)+' IC':'—'}</div><div style="font-size:1.6em;font-style:italic">${S.cur?'Team '+S.cur.t:(st==='bid'?'Awaiting first bid':'')}</div></div>
  <div class="card box"><div class="cream"><div class="cz" style="font-size:.8em">Time remaining</div><div class="big" id="tm">00:30</div><div class="bar"><div id="bar" style="width:100%"></div></div></div></div></div>`}
- h+=`<div class="teams">`+Array.from({length:N},(_,i)=>{const t=i+1;return`<div class="tm ${lead===t&&show?'lead':''} ${S.sel===t&&isHost?'sel':''} ${me===t&&!isHost?'me':''}" ${isHost?`onclick="setSel(${t})" style="cursor:pointer"`:''}><small><span class="no">${t}</span>TEAM ${t}</small><b>${S.b[t]?fmt(S.b[t])+' IC':(st==='lobby'&&taken(t)?'พร้อม':'—')}</b></div>`}).join('')+`</div>`;
+ h+=`<div class="teams">`+Array.from({length:N},(_,i)=>{const t=i+1;return`<div class="tm ${lead===t&&show?'lead':''} ${lead===t&&(st==='closed'||st==='ans')?'win':''} ${S.sel===t&&isHost?'sel':''} ${me===t&&!isHost?'me':''}" ${isHost?`onclick="setSel(${t})" style="cursor:pointer"`:''}><small><span class="no">${t}</span>TEAM ${t}</small><b>${S.b[t]?fmt(S.b[t])+' IC':(st==='lobby'&&taken(t)?'พร้อม':'—')}</b></div>`}).join('')+`</div>`;
  if(isHost)h+=`<div class="cue"><span class="cz">Next</span><b>${STEP[st]||''}</b><span class="cz sub">? Guide</span></div>`;
  else if(!me)h+=`<div class="act"><div class="hint" style="font-size:1.2em">เลือกทีมของคุณ (1 เครื่อง ต่อ 1 ทีม)</div><div class="pick">${Array.from({length:N},(_,i)=>`<button class="btn" ${taken(i+1)?'disabled':''} onclick="pickTeam(${i+1})">Team ${i+1}</button>`).join('')}</div></div>`;
  else{const ok=S.st==='bid'&&!S.p,mn=Math.max(START,base()+50),p=pend||mn,can=ok&&p<=S.bal[me-1]&&lead!==me;
  h+=`<div class="act"><button class="btn ${pend===Math.max(START,base()+50)?'on':''}" ${ok?'':'disabled'} onclick="pend=Math.max(${START},base()+50);render()">+50 IC</button><button class="btn ${pend===Math.max(START,base()+100)?'on':''}" ${ok?'':'disabled'} onclick="pend=Math.max(${START},base()+100);render()">+100 IC</button><button class="btn go" ${can?'':'disabled'} onclick="myBid()">${I.gavel} BID NOW · ${fmt(p)}</button></div>`}
  const o=S.bal.slice(0,N).map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]),col=['#E6C068','#C9CED6','#CD8A57'];
  h+=`<div class="lb"><div class="pill cz" style="align-self:center;cursor:default">Leaderboard</div>${o.map((x,i)=>`<div class="t"><span class="rk" style="background:${col[i]||'transparent;color:#F6F3EA;border:1px solid #E6C068'}">${i+1}</span><div class="cz" style="font-size:.78em">Team ${x[1]}<b style="font-family:'Cormorant Garamond',serif;letter-spacing:0">${fmt(x[0])} IC</b></div></div>`).join('')}</div>`;
- $('#app').innerHTML=h+(helpOn?helpHTML():'');tick()}
+ $('#app').innerHTML=h+(helpOn?helpHTML():'')+soldHTML();tick()}
 function tick(){const e=$('#tm');if(!e)return;const l=left(),s=Math.ceil(l/1000);e.textContent='00:'+String(s).padStart(2,'0');e.parentElement.classList.toggle('hot',S.st==='bid'&&!S.p&&s<=5);$('#bar').style.width=Math.min(100,l/(SEC*10))+'%';
  if(isHost&&S.st==='bid'&&!S.p&&l<=0)next()}
 setInterval(tick,250);
 function renderStudent(){const q=Q[S.q],st=S.st,sh=st==='bid'||st==='closed'||st==='ans',lead=S.cur?S.cur.t:0,bal=me?S.bal[me-1]:0,
  box=(t,s)=>`<div class="qbox"><h2>${t}</h2>${s?`<div style="font-size:1.3em;font-style:italic">${s}</div>`:''}</div>`;
- let h=`<header><h1 class="cz">The Island Auction</h1><span class="sp"></span><span class="pill"><i class="dot ${room?'ok':''}"></i>${me?'TEAM '+me:'ยังไม่ได้เลือกทีม'}</span></header>`;
+ let h=`<header><h1 class="cz">The Island Auction</h1><span class="sp"></span><span class="pill cz st ${room?'on':''}" style="font-size:.72em;cursor:default">${sig(room)}${me?'Team '+me:'No team'} · ${room?'Connected':'Offline'}</span></header>`;
  if(!room)h+=box('กำลังเชื่อมต่อกับครู…','ถ้าค้างนานให้รีเฟรชหน้านี้');
  else if(!lastG)h+=box('รอสัญญาณจากครู…');
  else if(!me)h+=`<div class="qbox" style="min-height:0"><h2 style="font-size:clamp(22px,5vw,34px)">เลือกทีมของคุณ</h2><div style="font-size:1.1em">1 เครื่อง ต่อ 1 ทีม · ทีมที่มีคนเลือกแล้วจะกดไม่ได้</div></div><div class="pick" style="grid-template-columns:repeat(2,1fr)">${Array.from({length:N},(_,i)=>`<button class="btn" ${taken(i+1)?'disabled':''} onclick="pickTeam(${i+1})">Team ${i+1}<small style="display:block;font-size:.5em;font-family:Sarabun,sans-serif">${taken(i+1)?'มีคนเลือกแล้ว':'ว่าง'}</small></button>`).join('')}</div>`;
@@ -153,7 +166,7 @@ function renderStudent(){const q=Q[S.q],st=S.st,sh=st==='bid'||st==='closed'||st
    if(st==='bid'){const mn=Math.max(START,base()+50),m2=Math.max(START,base()+100),p=pend||mn,why=S.p?'ครูหยุดเวลา':lead===me?'ทีมคุณนำอยู่แล้ว':p>bal?'คะแนนไม่พอสำหรับราคานี้':'',can=!why;
     h+=`<div class="act"><button class="btn ${p===mn?'on':''}" onclick="pend=${mn};render()">+50 IC</button><button class="btn ${p===m2?'on':''}" onclick="pend=${m2};render()">+100 IC</button><button class="btn go" ${can?'':'disabled'} onclick="myBid()">${I.gavel} BID NOW · ${fmt(p)} IC</button>${why?`<div class="hint">${why}</div>`:''}</div>`}
    else h+=box(st==='closed'?'ปิดประมูลแล้ว':'รอครูตัดสิน',S.cur?`ผู้ชนะการประมูล: Team ${lead} (${fmt(S.cur.a)} IC)`:'ไม่มีผู้ประมูล')}}
- $('#app').innerHTML=h;tick()}
+ $('#app').innerHTML=h+soldHTML();tick()}
 function render(){isHost?renderHost():renderStudent()}
 
 addEventListener('keydown',e=>{if(!isHost||e.metaKey||e.ctrlKey||e.altKey)return;const c=e.code;
