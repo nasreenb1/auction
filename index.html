@@ -42,7 +42,6 @@ button.pill:hover{border-color:var(--g);background:rgba(230,192,104,.12)}
 .btn.on{background:rgba(230,192,104,.26);border-color:var(--g)}.btn.go{background:linear-gradient(#faf7ee,#e6dcc2);color:var(--ink);border-color:#f6e3ab}.btn:disabled{opacity:.4;cursor:not-allowed}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;grid-column:1/-1}
 .hint{grid-column:1/-1;text-align:center;opacity:.85;font-family:'Sarabun',sans-serif;font-size:.9em}
-.cue{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0}.cue span.cz{font-size:.7em;color:var(--g)}.cue b{font-size:1.2em;font-weight:600}.cue .sub{opacity:.55;color:var(--c)!important}
 kbd{border:1px solid var(--g2);border-bottom-width:2px;border-radius:6px;padding:1px 9px;background:rgba(0,0,0,.3);font-family:'Cinzel',serif;font-size:.8em;color:var(--g)}
 .lb{display:flex;gap:12px;align-items:stretch;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
 .lb .t{flex:1;display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
@@ -63,6 +62,8 @@ kbd{border:1px solid var(--g2);border-bottom-width:2px;border-radius:6px;padding
 .soldc .amt{font-size:clamp(36px,6.5vw,88px);font-weight:700;color:#a6761a;line-height:1}.soldc .sb{font-size:clamp(13px,1.5vw,20px);opacity:.8;margin-top:14px;letter-spacing:.12em}
 .soldc .rule{height:1px;margin:22px auto 0;width:60%;background:linear-gradient(90deg,transparent,var(--r),transparent)}
 @keyframes stamp{from{transform:scale(1.6) rotate(-5deg);opacity:0}}
+.bidsx{grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}.bidsx .tm{padding:7px 4px}.bidsx .tm small{font-size:.62em;letter-spacing:.1em}.bidsx .tm b{font-size:clamp(16px,4.4vw,26px)}
+.vd .vi{width:clamp(60px,8vw,100px);margin:0 auto 4px}.vd .vi svg{width:100%;height:auto;stroke-width:2.2}.vd.ok .vi,.vd.ok .k,.vd.ok .amt{color:#1d6b43}.vd.no .vi,.vd.no .k,.vd.no .amt{color:#a3261e}
 </style><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body>
 <div id="app"></div><div id="toast"></div>
 <script>
@@ -83,7 +84,7 @@ let N=6;const MAXN=10,START=50,SEC=30,$=s=>document.querySelector(s),num=x=>Math
 const I={vol:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9c1.6 1.6 1.6 4.4 0 6"/></svg>',mute:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>',fs:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',gavel:'<svg class="ic" viewBox="0 0 24 24"><path d="M13 4l7 7-3 3-7-7zM9.5 9.5L3 16l5 5 6.5-6.5M4 21h9"/></svg>'};
 let helpOn=false,bumpK='',bumpT=0;
 const STEP={lobby:"รอทีมเข้า · ปรับจำนวนทีมด้วย + / − แล้วกด Enter เพื่อเริ่มเกม",ready:"กด Enter เพื่อแสดงโจทย์และเปิดประมูล",bid:"กำลังประมูล · กด Enter เพื่อปิดประมูล หรือรอเวลาหมด",closed:"ปิดประมูลแล้ว · กด Enter เพื่อเฉลย",ans:"เลือกทีมด้วยเลข แล้วกด X ถูก หรือ Z ผิด · จากนั้นกด Enter ไปข้อต่อไป",end:"จบเกม"};
-const KEYS=[["Game flow",[["Enter","Space"],"ขั้นต่อไป: โจทย์ → ประมูล → ปิดประมูล → เฉลย → ข้อถัดไป"],[["+","−"],"ปรับจำนวนทีม (ก่อนเริ่มเกมเท่านั้น)"],[["P"],"หยุด / เล่นต่อ เวลาประมูล"]],["Judging",[["1","9","0"],"เลือกทีมที่จะตัดสิน (0 = ทีม 10)"],[["X"],"ตอบถูก · ทีมได้เงินเท่าราคาข้อนั้น"],[["Z"],"ตอบผิด · ทีมถูกหักเท่าราคาข้อนั้น"],[["U"],"ย้อนการให้คะแนนล่าสุด"]],["Bidding",[["Shift","1–9"],"ประมูลแทนทีม (+50 IC)"]],["Other",[["F"],"เต็มจอ"],[["?"],"เปิด / ปิดคู่มือนี้"],[["Esc"],"ปิดคู่มือ"]]];
+const KEYS=[["Game flow",[["Enter","Space"],"ขั้นต่อไป: โจทย์ → ประมูล → ปิดประมูล → เฉลย → ข้อถัดไป"],[["+","−"],"ปรับจำนวนทีม (ก่อนเริ่มเกมเท่านั้น)"],[["P"],"หยุด / เล่นต่อ เวลาประมูล"]],["Judging",[["1","9","0"],"เลือกทีมที่จะตัดสิน (0 = ทีม 10)"],[["X"],"ตอบถูก · ทีมได้เงินเท่าราคาข้อนั้น"],[["Z"],"ตอบผิด · ทีมถูกหักเท่าราคาข้อนั้น"],[["U"],"ย้อนการให้คะแนนล่าสุด"]],["Bidding",[["Shift","1–9"],"ประมูลแทนทีม (+50 IC)"]],["Other",[["R"],"ปลดล็อกทีมที่เลือก (กรณีนักเรียนเลือกทีมผิด)"],[["F"],"เต็มจอ"],[["?"],"เปิด / ปิดคู่มือนี้"],[["Esc"],"ปิดคู่มือ"]]];
 function helpHTML(){return`<div class="ov" onclick="toggleHelp()"><div class="card help" onclick="event.stopPropagation()"><h3 class="cz">Host Guide</h3><div class="hg">${KEYS.map(g=>`<h4>${g[0]}</h4>`+g.slice(1).map(r=>`<div><span>${r[0].map(k=>`<kbd>${k}</kbd>`).join(' ')}</span><span>${r[1]}</span></div>`).join('')).join('')}</div><div class="hint" style="margin-top:18px">กด <kbd>?</kbd> หรือ <kbd>Esc</kbd> เพื่อปิด</div></div></div>`}
 function toggleHelp(){helpOn=!helpOn;render()}
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
@@ -91,9 +92,25 @@ function bumped(){const k=S.cur?S.cur.t+':'+S.cur.a:'';if(k!==bumpK){bumpK=k;bum
 function sig(on){return`<svg class="ic sg" viewBox="0 0 24 24" style="width:1.35em"><path d="M5 19v-4M10 19v-8M15 19V7M20 19V3" ${on?'':'opacity=".35"'}/>${on?'':'<path d="M3 4l18 16"/>'}</svg>`}
 const STAGE={lobby:'Lobby',ready:'Standby',bid:'Bidding',closed:'Sold',ans:'Answer',end:'Final'};
 let soldQ=-1,soldUntil=0;
-function soldHTML(){if(S.st!=='closed')return'';if(soldQ!==S.q){soldQ=S.q;soldUntil=Date.now()+5200;setTimeout(render,5300);beep(240,.45)}if(Date.now()>=soldUntil)return'';
+function soldHTML(){if(S.st!=='closed')return'';if(soldQ!==S.q){soldQ=S.q;soldUntil=Date.now()+5200;setTimeout(render,5300);sfx('sold')}if(Date.now()>=soldUntil)return'';
  const w=S.cur,mine=!isHost&&w&&w.t===me;
- return`<div class="ov" onclick="soldUntil=0;render()"><div class="soldc"><div class="cz k">${w?'Sold':'No bids'}</div>${w?`<div class="who">Team ${w.t}</div><div class="amt">${fmt(w.a)} IC</div><div class="cz sb">${mine?'ทีมของคุณชนะการประมูล · เตรียมตอบ':'ชนะการประมูลข้อนี้'}</div>`:`<div class="who" style="font-size:clamp(26px,4vw,52px)">ไม่มีทีมใดประมูลข้อนี้</div>`}<div class="rule"></div><div class="cz sb">${I.gavel} Question ${S.q+1}</div></div></div>`}
+ return`<div class="ov" onclick="soldUntil=0;render()"><div class="soldc"><div class="cz k">${w?'Sold':'No bids'}</div>${w?`<div class="who">Team ${w.t}</div><div class="amt">${fmt(w.a)} IC</div><div class="cz sb">${mine?`ทีมของคุณได้สิทธิ์ตอบ · ถูก +${fmt(Q[S.q].v)} IC · ผิด −${fmt(Q[S.q].v)} IC`:'ได้สิทธิ์ตอบข้อนี้'}</div>`:`<div class="who" style="font-size:clamp(26px,4vw,52px)">ไม่มีทีมใดประมูลข้อนี้</div>`}<div class="rule"></div><div class="cz sb">${I.gavel} Question ${S.q+1}</div></div></div>`}
+function tn(f,t0,d,ty,v){const a=sfx.a||(sfx.a=new(window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.1,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(n){if(!snd)return;try{({open:()=>{tn(880,0,.9,'sine',.1);tn(1320,0,.9,'sine',.05)},bid:()=>tn(1200,0,.08,'triangle',.06),
+ sold:()=>{tn(110,0,.5,'sine',.3);tn(220,0,.35,'triangle',.12);tn(1046,.12,1.2,'sine',.07);tn(1568,.12,1.2,'sine',.04)},
+ reveal:()=>{[784,988,1175,1568].forEach((f,i)=>tn(f,i*.07,1.1,'sine',.07))},
+ correct:()=>{[523,659,784,1047].forEach((f,i)=>tn(f,i*.09,.9,'triangle',.09));tn(1568,.4,1.2,'sine',.05)},
+ wrong:()=>{tn(196,0,.35,'sawtooth',.07);tn(147,.2,.7,'sawtooth',.07)},
+ out:()=>{tn(330,0,.18,'triangle',.07);tn(247,.12,.3,'triangle',.07)}})[n]()}catch(e){}}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const TKEY='ia-team-'+ROOM;let tok=store.get('ia-tok')||(Math.random().toString(36).slice(2)+Date.now().toString(36));store.set('ia-tok',tok);
+let vn=0,vdSeen=0,vdUntil=0;
+I.check='<svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';I.cross='<svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+function verdictHTML(){const d=S.vd;if(!d)return'';if(d.n!==vdSeen){vdSeen=d.n;vdUntil=Date.now()+4600;setTimeout(render,4700);sfx(d.ok?'correct':'wrong')}if(Date.now()>=vdUntil)return'';const mine=!isHost&&d.t===me;
+ return`<div class="ov" onclick="vdUntil=0;render()"><div class="soldc vd ${d.ok?'ok':'no'}"><div class="vi">${d.ok?I.check:I.cross}</div><div class="cz k">${d.ok?'Correct':'Incorrect'}</div><div class="who">Team ${d.t}</div><div class="amt">${d.ok?'+':'−'}${fmt(d.v)} IC</div><div class="cz sb">${mine?(d.ok?'ทีมของคุณตอบถูก':'ทีมของคุณตอบผิด'):(d.ok?'ตอบถูก':'ตอบผิด')}</div></div></div>`}
+function ovl(){const v=verdictHTML(),o=soldHTML();return v||o}
+function bidsStrip(){const lead=S.cur?S.cur.t:0;return`<div class="teams bidsx">${Array.from({length:N},(_,i)=>{const t=i+1;return`<div class="tm ${lead===t?'lead':''} ${me===t?'me':''}"><small>TEAM ${t}</small><b>${S.b[t]?fmt(S.b[t]):'—'}</b></div>`}).join('')}</div>`}
+function release(){if(!S.sel)return toast('เลือกทีมด้วยเลขก่อน');for(const k in owner)if(owner[k]===S.sel)delete owner[k];conns.forEach(c=>{if(c.tok&&owner[c.tok]===undefined){try{c.send({t:'rel'})}catch(e){}}});toast('ปลดล็อก Team '+S.sel);pub();render()}
 let S={q:0,st:'lobby',b:{},cur:null,bal:Array(12).fill(1000),sel:0,msg:'',p:0},end=0,pl=0,isHost=true,room=null,me=0,hist=[],pend=0,snd=true,lastG=null,tT=0;
 function beep(f=660,d=.12){if(!snd)return;try{const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}catch(e){}}
 function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(tT);tT=setTimeout(()=>e.className='',2600)}
@@ -101,34 +118,34 @@ function left(){if(S.st!=='bid')return S.st==='ready'?SEC*1000:0;return S.p?pl:M
 /* ---------- host logic ---------- */
 const owner={},conns=[];let sconn=null;
 function bc(m){conns.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
-function pub(){if(!isHost)return;bc({t:"s",g:{n:N,q:S.q,st:S.st,b:S.b,c:S.cur,bal:S.bal,sel:S.sel,msg:S.msg,p:S.p,l:S.st==="bid"?left():null,tk:Object.values(owner),k:Date.now()}})}
+function pub(){if(!isHost)return;bc({t:"s",g:{n:N,q:S.q,st:S.st,b:S.b,c:S.cur,bal:S.bal,sel:S.sel,msg:S.msg,p:S.p,l:S.st==="bid"?left():null,tk:Object.values(owner),vd:S.vd||null,k:Date.now()}})}
 function upd(){render();pub()}
-function next(){const s=S.st;if(s==='lobby'){S.st='ready'}else if(s==='ready'){S={...S,st:'bid',b:{},cur:null,sel:0,msg:'',p:0};end=Date.now()+SEC*1000;beep(520)}
- else if(s==='bid'){S.st='closed';S.p=0;S.sel=S.cur?S.cur.t:0;beep(300,.3)}
- else if(s==='closed'){S.st='ans'}
+function next(){const s=S.st;if(s==='lobby'){S.st='ready'}else if(s==='ready'){S={...S,st:'bid',b:{},cur:null,sel:0,msg:'',p:0};end=Date.now()+SEC*1000;sfx('open')}
+ else if(s==='bid'){S.st='closed';S.p=0;S.sel=S.cur?S.cur.t:0;0}
+ else if(s==='closed'){S.st='ans';sfx('reveal')}
  else if(s==='ans'){if(S.q>=Q.length-1)S.st='end';else{S.q++;S.st='ready';S.b={};S.cur=null;S.sel=0;S.msg=''}}
  upd()}
 function judge(ok){if(!(S.st==='closed'||S.st==='ans')||!S.sel)return toast('กดเลข 1–6 เพื่อเลือกทีมก่อน');const v=Q[S.q].v;hist.push({bal:S.bal.slice(),sel:S.sel});
- const i=S.sel-1;S.bal[i]=Math.max(0,S.bal[i]+(ok?v:-v));S.msg=`Team ${S.sel}  ${ok?'+':'−'}${v} IC`;toast(S.msg);beep(ok?880:200,.35);if(!ok)S.sel=0;upd()}
-function undo(){const h=hist.pop();if(!h)return;S.bal=h.bal;S.sel=h.sel;S.msg='Undo';upd()}
-function placeBid(t,a){if(S.st!=='bid'||S.p)return false;a=num(a);if(t<1||t>N||a<START||a>S.bal[t-1]||a<=(S.cur?S.cur.a:0))return false;S.b[t]=a;S.cur={t,a};beep(700);upd();return true}
+ const i=S.sel-1;S.bal[i]=Math.max(0,S.bal[i]+(ok?v:-v));S.msg='';S.vd={t:S.sel,ok,v,n:++vn};if(!ok)S.sel=0;upd()}
+function undo(){const h=hist.pop();if(!h)return;S.bal=h.bal;S.sel=h.sel;S.msg='';S.vd=null;upd()}
+function placeBid(t,a){if(S.st!=='bid'||S.p)return false;a=num(a);if(t<1||t>N||a<START||a>S.bal[t-1]||a<=(S.cur?S.cur.a:0))return false;S.b[t]=a;S.cur={t,a};sfx('bid');upd();return true}
 function setSel(t){S.sel=S.sel===t?0:t;upd()}
 function setN(n){if(S.st!=='lobby'||!isHost)return;N=Math.min(MAXN,Math.max(2,n));upd()}
 function pause(){if(S.st!=='bid')return;if(S.p){end=Date.now()+pl;S.p=0}else{pl=left();S.p=1}upd()}
 /* ---------- remote state (team devices) ---------- */
 function apply(g){N=Math.min(MAXN,Math.max(2,num(g.n)||6));if(me>N){me=0}const b={};for(let t=1;t<=N;t++)if(g.b&&g.b[t])b[t]=num(g.b[t]);
- S={q:Math.min(Q.length-1,num(g.q)),st:['lobby','ready','bid','closed','ans','end'].includes(g.st)?g.st:'ready',b,cur:g.c?{t:num(g.c.t),a:num(g.c.a)}:null,bal:Array.from({length:12},(_,i)=>num(g.bal&&g.bal[i])),sel:num(g.sel),msg:String(g.msg||'').slice(0,60),p:g.p?1:0};
+ S={q:Math.min(Q.length-1,num(g.q)),st:['lobby','ready','bid','closed','ans','end'].includes(g.st)?g.st:'ready',b,cur:g.c?{t:num(g.c.t),a:num(g.c.a)}:null,bal:Array.from({length:12},(_,i)=>num(g.bal&&g.bal[i])),sel:num(g.sel),msg:'',p:g.p?1:0,vd:g.vd?{t:num(g.vd.t),ok:!!g.vd.ok,v:num(g.vd.v),n:num(g.vd.n)}:null};
  if(S.p)pl=num(g.l);else end=Date.now()+num(g.l);const prev=lastG;lastG=g;if(!prev||prev.st!==g.st||prev.q!==g.q||(prev.c&&prev.c.a)!==(g.c&&g.c.a))pend=0;
- if(S.msg&&(!prev||prev.msg!==g.msg))toast(S.msg);render()}
+ if(prev){if(prev.st!==g.st&&S.st==='bid')sfx('open');if(prev.st!==g.st&&S.st==='ans')sfx('reveal');if(me&&prev.c&&prev.c.t===me&&S.st==='bid'&&(!g.c||g.c.t!==me))sfx('out')}else if(S.vd)vdSeen=S.vd.n;render()}
 
 function taken(t){return isHost?Object.values(owner).includes(t):!!(lastG&&(lastG.tk||[]).includes(t)&&me!==t)}
-function pickTeam(t){me=t;if(sconn&&sconn.open)sconn.send({t:"join",team:t});render()}
+function pickTeam(t){if(!confirm("ยืนยันเลือก Team "+t+" ? เลือกแล้วเปลี่ยนไม่ได้"))return;me=t;store.set(TKEY,t);if(sconn&&sconn.open)sconn.send({t:"join",team:t,tok});render()}
 function base(){return S.cur?S.cur.a:0}
-function myBid(){const a=pend||Math.max(START,base()+50);if(isHost)return;if(!sconn||!sconn.open)return toast("ยังไม่ได้เชื่อมต่อ");sconn.send({t:"bid",a});beep(700);pend=0}
+function myBid(){const a=pend||Math.max(START,base()+50);if(isHost)return;if(!sconn||!sconn.open)return toast("ยังไม่ได้เชื่อมต่อ");sconn.send({t:"bid",a});sfx('bid');pend=0}
 /* ---------- render ---------- */
 function renderHost(){const q=Q[S.q],st=S.st,show=st==='bid'||st==='closed'||st==='ans',lead=S.cur?S.cur.t:0;
- let h=`<header><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E6C068" stroke-width="1.4"><path d="M12 22c0-6 1-9 3-13M12 9c-3-4-7-3-9-1M12 9c1-4 5-6 9-4M12 9c-1-3-3-6-6-6M12 9c3-2 6-1 8 2M4 22h16"/></svg><h1 class="cz">The Island Auction</h1><i>· Lord of the Flies Reading Challenge</i><span class="sp"></span>
- <span class="pill cz" style="font-size:.72em;cursor:default">${S.p&&S.st==='bid'?'Paused':STAGE[S.st]||''}</span><span class="pill">Question ${S.q+1} / ${Q.length}</span><button class="pill" aria-label="Sound" onclick="snd=!snd;render()">${snd?I.vol:I.mute}</button><button class="pill" aria-label="Fullscreen" onclick="toggleFs()">${I.fs}</button><button class="pill cz" style="font-size:.72em" onclick="toggleHelp()">? Guide</button><span class="pill cz st ${room?'on':''}" style="font-size:.72em;cursor:default">${sig(room)}${room?'Live · '+Object.keys(owner).length+' / '+N+' teams':'Offline'}</span></header>`;
+ let h=`<header><h1 class="cz">The Island Auction</h1><i>· Lord of the Flies Reading Challenge</i><span class="sp"></span>
+ <span class="pill cz" style="font-size:.72em;cursor:default">${S.p&&S.st==='bid'?'Paused':STAGE[S.st]||''}</span><span class="pill">Question ${S.q+1} / ${Q.length}</span><button class="pill" aria-label="Sound" onclick="snd=!snd;render()">${snd?I.vol:I.mute}</button><button class="pill" aria-label="Fullscreen" onclick="toggleFs()">${I.fs}</button><button class="pill cz" style="font-size:.72em" onclick="toggleHelp()">Guide</button><span class="pill cz st ${room?'on':''}" style="font-size:.72em;cursor:default">${sig(room)}${room?'Live · '+Object.keys(owner).length+' / '+N+' teams':'Offline'}</span></header>`;
  if(st==='wait'||(!isHost&&!lastG))h+=`<div class="card qbox" style="background:none;color:var(--c);border:0;outline:0"><h2>${room?'Waiting for the host…':'กำลังเชื่อมต่อ…'}</h2></div>`;
  else if(st==='lobby'){h+=`<div class="qbox"><h2 class="cz" style="letter-spacing:.1em">Team Registration</h2><div style="font-size:1.4em">${isHost?'รอดูจำนวนทีมหน้างาน แล้วกด + / − ปรับจำนวนทีม จากนั้นกด Enter เพื่อเริ่มเกม':'รอครูเริ่มเกม · เลือกทีมของคุณด้านล่าง'}</div><div class="big" style="color:var(--r)">${N} TEAMS</div>${isHost?'<div><button class="btn" onclick="setN(N-1)">−</button> <button class="btn" onclick="setN(N+1)">+</button></div>':''}</div>`}
  else if(st==='end'){const o=S.bal.slice(0,N).map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]);h+=`<div class="qbox"><h2 class="cz" style="letter-spacing:.1em">Game Over</h2><h2 style="color:var(--r)">Team ${o[0][1]} wins · ${fmt(o[0][0])} IC</h2></div>`}
@@ -139,13 +156,11 @@ function renderHost(){const q=Q[S.q],st=S.st,show=st==='bid'||st==='closed'||st=
  <div class="card box"><div class="cz" style="font-size:.85em">${st==='closed'||st==='ans'?'Winning bid':'Current bid'}</div><div class="big gold ${bumped()?'bump':''}">${S.cur?fmt(S.cur.a)+' IC':'—'}</div><div style="font-size:1.6em;font-style:italic">${S.cur?'Team '+S.cur.t:(st==='bid'?'Awaiting first bid':'')}</div></div>
  <div class="card box"><div class="cream"><div class="cz" style="font-size:.8em">Time remaining</div><div class="big" id="tm">00:30</div><div class="bar"><div id="bar" style="width:100%"></div></div></div></div></div>`}
  h+=`<div class="teams">`+Array.from({length:N},(_,i)=>{const t=i+1;return`<div class="tm ${lead===t&&show?'lead':''} ${lead===t&&(st==='closed'||st==='ans')?'win':''} ${S.sel===t&&isHost?'sel':''} ${me===t&&!isHost?'me':''}" ${isHost?`onclick="setSel(${t})" style="cursor:pointer"`:''}><small><span class="no">${t}</span>TEAM ${t}</small><b>${S.b[t]?fmt(S.b[t])+' IC':(st==='lobby'&&taken(t)?'พร้อม':'—')}</b></div>`}).join('')+`</div>`;
- if(isHost)h+=`<div class="cue"><span class="cz">Next</span><b>${STEP[st]||''}</b><span class="cz sub">? Guide</span></div>`;
- else if(!me)h+=`<div class="act"><div class="hint" style="font-size:1.2em">เลือกทีมของคุณ (1 เครื่อง ต่อ 1 ทีม)</div><div class="pick">${Array.from({length:N},(_,i)=>`<button class="btn" ${taken(i+1)?'disabled':''} onclick="pickTeam(${i+1})">Team ${i+1}</button>`).join('')}</div></div>`;
- else{const ok=S.st==='bid'&&!S.p,mn=Math.max(START,base()+50),p=pend||mn,can=ok&&p<=S.bal[me-1]&&lead!==me;
- h+=`<div class="act"><button class="btn ${pend===Math.max(START,base()+50)?'on':''}" ${ok?'':'disabled'} onclick="pend=Math.max(${START},base()+50);render()">+50 IC</button><button class="btn ${pend===Math.max(START,base()+100)?'on':''}" ${ok?'':'disabled'} onclick="pend=Math.max(${START},base()+100);render()">+100 IC</button><button class="btn go" ${can?'':'disabled'} onclick="myBid()">${I.gavel} BID NOW · ${fmt(p)}</button></div>`}
+ 
+
  const o=S.bal.slice(0,N).map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]),col=['#E6C068','#C9CED6','#CD8A57'];
  h+=`<div class="lb"><div class="pill cz" style="align-self:center;cursor:default">Leaderboard</div>${o.map((x,i)=>`<div class="t"><span class="rk" style="background:${col[i]||'transparent;color:#F6F3EA;border:1px solid #E6C068'}">${i+1}</span><div class="cz" style="font-size:.78em">Team ${x[1]}<b style="font-family:'Cormorant Garamond',serif;letter-spacing:0">${fmt(x[0])} IC</b></div></div>`).join('')}</div>`;
- $('#app').innerHTML=h+(helpOn?helpHTML():'')+soldHTML();tick()}
+ $('#app').innerHTML=h+(helpOn?helpHTML():'')+ovl();tick()}
 function tick(){const e=$('#tm');if(!e)return;const l=left(),s=Math.ceil(l/1000);e.textContent='00:'+String(s).padStart(2,'0');e.parentElement.classList.toggle('hot',S.st==='bid'&&!S.p&&s<=5);$('#bar').style.width=Math.min(100,l/(SEC*10))+'%';
  if(isHost&&S.st==='bid'&&!S.p&&l<=0)next()}
 setInterval(tick,250);
@@ -154,19 +169,19 @@ function renderStudent(){const q=Q[S.q],st=S.st,sh=st==='bid'||st==='closed'||st
  let h=`<header><h1 class="cz">The Island Auction</h1><span class="sp"></span><span class="pill cz st ${room?'on':''}" style="font-size:.72em;cursor:default">${sig(room)}${me?'Team '+me:'No team'} · ${room?'Connected':'Offline'}</span></header>`;
  if(!room)h+=box('กำลังเชื่อมต่อกับครู…','ถ้าค้างนานให้รีเฟรชหน้านี้');
  else if(!lastG)h+=box('รอสัญญาณจากครู…');
- else if(!me)h+=`<div class="qbox" style="min-height:0"><h2 style="font-size:clamp(22px,5vw,34px)">เลือกทีมของคุณ</h2><div style="font-size:1.1em">1 เครื่อง ต่อ 1 ทีม · ทีมที่มีคนเลือกแล้วจะกดไม่ได้</div></div><div class="pick" style="grid-template-columns:repeat(2,1fr)">${Array.from({length:N},(_,i)=>`<button class="btn" ${taken(i+1)?'disabled':''} onclick="pickTeam(${i+1})">Team ${i+1}<small style="display:block;font-size:.5em;font-family:Sarabun,sans-serif">${taken(i+1)?'มีคนเลือกแล้ว':'ว่าง'}</small></button>`).join('')}</div>`;
+ else if(!me)h+=`<div class="qbox" style="min-height:0"><h2 style="font-size:clamp(22px,5vw,34px)">เลือกทีมของคุณ</h2><div style="font-size:1.1em">1 เครื่อง ต่อ 1 ทีม · เลือกแล้วเปลี่ยนไม่ได้</div></div><div class="pick" style="grid-template-columns:repeat(2,1fr)">${Array.from({length:N},(_,i)=>`<button class="btn" ${taken(i+1)?'disabled':''} onclick="pickTeam(${i+1})">Team ${i+1}<small style="display:block;font-size:.5em;font-family:Sarabun,sans-serif">${taken(i+1)?'มีคนเลือกแล้ว':'ว่าง'}</small></button>`).join('')}</div>`;
  else{h+=`<div class="card box" style="padding:10px"><div class="cz" style="font-size:.75em">คะแนนของทีมคุณ</div><div class="big gold" style="font-size:clamp(34px,9vw,60px)">${fmt(bal)} IC</div></div>`;
-  if(st==='lobby')h+=box('รอครูเริ่มเกม','ทีมของคุณพร้อมแล้ว')+`<button class="btn" onclick="me=0;render()">เปลี่ยนทีม</button>`;
+  if(st==='lobby')h+=box('รอครูเริ่มเกม','ทีมของคุณพร้อมแล้ว');
   else if(st==='ready')h+=box(`ข้อ ${S.q+1} กำลังจะเริ่ม`,`มูลค่า ${fmt(q.v)} IC`);
   else if(st==='end')h+=box('จบเกม','คะแนนสุดท้ายของทีมคุณ '+fmt(bal)+' IC');
   else{h+=`<div class="card meta" style="padding:8px 12px"><span class="badge cz">${q.d}</span><span>ข้อ ${S.q+1} / ${Q.length}</span><span class="val cz" style="font-size:.75em">มูลค่า <b>${fmt(q.v)} IC</b></span></div>
    <div class="qbox" style="min-height:0"><h2 style="font-size:clamp(22px,5.5vw,40px)">${q.q}</h2>${q.ch?`<div class="ch">${q.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div>
    <div class="row3" style="grid-template-columns:1.4fr 1fr"><div class="card box"><div class="cz" style="font-size:.75em">${st==='bid'?'ราคาสูงสุดตอนนี้':'ราคาที่ชนะ'}</div><div class="big gold ${bumped()?'bump':''}" style="font-size:clamp(30px,8vw,56px)">${S.cur?fmt(S.cur.a)+' IC':'—'}</div><div style="font-size:1.2em;font-style:italic">${S.cur?(lead===me?'ทีมคุณนำอยู่':'Team '+lead):'ยังไม่มีผู้ประมูล · เริ่มที่ '+START+' IC'}</div></div>
    <div class="card box"><div class="cream"><div class="cz" style="font-size:.7em">เวลา</div><div class="big" id="tm" style="font-size:clamp(30px,8vw,50px)">00:30</div><div class="bar"><div id="bar" style="width:100%"></div></div></div></div></div>`;
-   if(st==='bid'){const mn=Math.max(START,base()+50),m2=Math.max(START,base()+100),p=pend||mn,why=S.p?'ครูหยุดเวลา':lead===me?'ทีมคุณนำอยู่แล้ว':p>bal?'คะแนนไม่พอสำหรับราคานี้':'',can=!why;
+   h+=bidsStrip();if(st==='bid'){const mn=Math.max(START,base()+50),m2=Math.max(START,base()+100),p=pend||mn,why=S.p?'ครูหยุดเวลา':lead===me?'ทีมคุณนำอยู่แล้ว':p>bal?'คะแนนไม่พอสำหรับราคานี้':'',can=!why;
     h+=`<div class="act"><button class="btn ${p===mn?'on':''}" onclick="pend=${mn};render()">+50 IC</button><button class="btn ${p===m2?'on':''}" onclick="pend=${m2};render()">+100 IC</button><button class="btn go" ${can?'':'disabled'} onclick="myBid()">${I.gavel} BID NOW · ${fmt(p)} IC</button>${why?`<div class="hint">${why}</div>`:''}</div>`}
-   else h+=box(st==='closed'?'ปิดประมูลแล้ว':'รอครูตัดสิน',S.cur?`ผู้ชนะการประมูล: Team ${lead} (${fmt(S.cur.a)} IC)`:'ไม่มีผู้ประมูล')}}
- $('#app').innerHTML=h+soldHTML();tick()}
+   else h+=box(st==='closed'?'ปิดประมูลแล้ว':'รอครูตัดสิน',S.cur?`ทีมที่ได้สิทธิ์ตอบ: Team ${lead} (${fmt(S.cur.a)} IC)`:'ไม่มีผู้ประมูล')}}
+ $('#app').innerHTML=h+ovl();tick()}
 function render(){isHost?renderHost():renderStudent()}
 
 addEventListener('keydown',e=>{if(!isHost||e.metaKey||e.ctrlKey||e.altKey)return;const c=e.code;
@@ -177,22 +192,28 @@ addEventListener('keydown',e=>{if(!isHost||e.metaKey||e.ctrlKey||e.altKey)return
  if(d){e.preventDefault();const t=+d[2]||10;if(t>N)return;return e.shiftKey?placeBid(t,Math.max(START,base()+50)):setSel(t)}
  if(S.st==='lobby'&&/^(Equal|Minus|NumpadAdd|NumpadSubtract)$/.test(c)){setN(N+(/Minus|Subtract/.test(c)?-1:1));return}
  if(/^(Enter|NumpadEnter|Space|ArrowRight)$/.test(c)){e.preventDefault();next()}
- else if(c==='KeyX')judge(true);else if(c==='KeyZ')judge(false);else if(c==='KeyP')pause();else if(c==='KeyU')undo();else if(c==='KeyF')toggleFs()});
+ else if(c==='KeyX')judge(true);else if(c==='KeyZ')judge(false);else if(c==='KeyP')pause();else if(c==='KeyU')undo();else if(c==='KeyR')release();else if(c==='KeyF')toggleFs()});
 isHost=new URLSearchParams(location.search).has('host');
 function again(f){if(again.t)return;again.t=setTimeout(()=>{again.t=0;f()},3000)}
 function joinHost(){const p=new Peer();p.on('open',()=>{const c=p.connect(ROOM,{reliable:true});sconn=c;
- c.on('open',()=>{room=true;if(me)c.send({t:'join',team:me});render()});
- c.on('data',m=>{if(m&&m.t==='s')apply(m.g);else if(m&&m.t==='no'){me=0;toast('ทีมนี้มีคนเลือกแล้ว');render()}});
+ c.on('open',()=>{room=true;if(me)c.send({t:'join',team:me,tok});render()});
+ c.on('data',m=>{if(m&&m.t==='s')apply(m.g);else if(m&&m.t==='no'){me=0;store.set(TKEY,null);toast('ทีมนี้มีคนเลือกแล้ว');render()}else if(m&&m.t==='set'){me=num(m.team);store.set(TKEY,me);render()}else if(m&&m.t==='rel'){me=0;store.set(TKEY,null);render()}});
  c.on('close',()=>{room=false;sconn=null;render();try{p.destroy()}catch(e){}again(joinHost)})});
  p.on('error',()=>{room=false;render();try{p.destroy()}catch(e){}again(joinHost)})}
 function startHost(){const p=new Peer(ROOM);
  p.on('open',()=>{room=true;render();setInterval(pub,5000)});
  p.on('error',e=>toast(e.type==='unavailable-id'?'มีหน้า Host เปิดอยู่แล้ว ปิดแท็บเก่าก่อน':'เชื่อมต่อไม่ได้: '+e.type));
  p.on('connection',c=>{conns.push(c);c.on('open',pub);
-  c.on('data',m=>{m=m||{};if(m.t==='join'){const t=num(m.team);if(t>=1&&t<=N&&!Object.entries(owner).some(([k,v])=>v===t&&k!==c.peer))owner[c.peer]=t;else c.send({t:'no'});pub();render()}
-   else if(m.t==='bid'){const t=owner[c.peer];if(t)placeBid(t,m.a)}});
-  c.on('close',()=>{const i=conns.indexOf(c);if(i>=0)conns.splice(i,1);delete owner[c.peer];pub();render()})})}
+ c.on('data',m=>{m=m||{};
+  if(m.t==='join'){const t=num(m.team),k=String(m.tok||'').slice(0,40);c.tok=k;
+   if(!k||t<1||t>N)c.send({t:'no'});
+   else if(owner[k]!==undefined){if(owner[k]!==t)c.send({t:'set',team:owner[k]})}
+   else if(Object.values(owner).includes(t))c.send({t:'no'});
+   else owner[k]=t;
+   pub();render()}
+  else if(m.t==='bid'){const t=owner[c.tok];if(t)placeBid(t,m.a)}});
+ c.on('close',()=>{const i=conns.indexOf(c);if(i>=0)conns.splice(i,1);pub();render()});c.on('error',()=>{})})}
 if(isHost&&HOST_PIN&&prompt('PIN ครู')!==HOST_PIN){document.body.textContent='PIN ไม่ถูกต้อง'}
-else{if(!isHost)S.st='wait';render();if(typeof Peer==='undefined')toast('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)');else isHost?startHost():joinHost()}
+else{if(!isHost){S.st='wait';me=num(store.get(TKEY))}render();if(typeof Peer==='undefined')toast('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)');else isHost?startHost():joinHost()}
 
 </script></body></html>
