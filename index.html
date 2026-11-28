@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE ISLAND AUCTION</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#882720;--d:#3a0a0c;--c:#F6F3EA;--g:#E6C068;--ink:#7a1c18;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% -10%,#9a2a26,#4a0f12 55%,#2c070a) fixed;color:var(--c);font:500 clamp(15px,1.4vw,20px)/1.3 'Cormorant Garamond','Sarabun',Georgia,serif}
+.cz{font-family:'Cinzel','Sarabun',Georgia,serif;letter-spacing:.18em;text-transform:uppercase}
+#app{max-width:1500px;margin:0 auto;padding:12px 18px 14px;display:flex;flex-direction:column;gap:12px;min-height:100vh}
+.card{border:1px solid rgba(230,192,104,.35);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.18));box-shadow:0 8px 24px rgba(0,0,0,.25)}
+header{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(230,192,104,.3);padding-bottom:8px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(15px,1.8vw,24px);font-weight:700}header i{opacity:.8;font-size:1.05em}
+.sp{flex:1}.pill{border:1px solid rgba(230,192,104,.5);border-radius:999px;padding:5px 14px;font-size:.85em;background:rgba(0,0,0,.15);color:var(--c);cursor:pointer;font-family:inherit}
+.meta{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.badge{background:linear-gradient(#f0d28a,#c99a45);color:#5a1511;font-weight:700;padding:4px 16px;border-radius:6px;font-size:.9em}
+.val{margin-left:auto;border:1px solid rgba(230,192,104,.5);border-radius:10px;padding:5px 16px}.val b{color:var(--g);font-size:1.4em;letter-spacing:0}
+.qbox{background:linear-gradient(var(--c),#ece4d0);color:var(--ink);border:2px solid #d9c9a0;outline:1px solid rgba(136,39,32,.35);outline-offset:-8px;border-radius:14px;padding:clamp(18px,3vw,38px) 26px;text-align:center;min-height:clamp(120px,18vw,190px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.qbox h2{margin:0;font-size:clamp(24px,3.6vw,52px);line-height:1.12;font-weight:700}
+.qbox .ch{font-size:clamp(15px,1.7vw,24px);text-align:left;display:grid;gap:4px;max-width:900px;margin:0 auto}
+.ans{background:var(--r);color:var(--c);border-radius:10px;padding:10px 16px;font-size:clamp(17px,1.9vw,28px)}.ans small{display:block;opacity:.85;font-style:italic;font-size:.8em}
+.row3{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px}
+.box{padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cream{background:linear-gradient(var(--c),#ece4d0);color:var(--ink);border-radius:12px;padding:10px;border:1px solid #d9c9a0}
+.big{font-size:clamp(34px,5.2vw,74px);font-weight:700;line-height:1}.gold{color:var(--g);text-shadow:0 2px 12px rgba(230,192,104,.35)}
+.bar{height:10px;border-radius:9px;background:#cdbf9e;overflow:hidden;margin-top:6px}.bar div{height:100%;background:linear-gradient(90deg,#a82a1f,#d7392a);transition:width .25s linear}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.tm{padding:10px 6px;text-align:center;border-radius:12px;border:1px solid rgba(230,192,104,.3);background:rgba(0,0,0,.18);transition:.2s}
+.tm small{display:block;opacity:.85;font-family:'Cinzel',serif;letter-spacing:.12em}.tm b{font-size:clamp(22px,2.8vw,40px)}
+.tm.lead{border:2px solid #ffe7a6;box-shadow:0 0 22px rgba(255,214,120,.55);background:rgba(136,39,32,.7)}
+.tm.sel{outline:2px dashed #7fd6a0;outline-offset:3px}.tm.me{background:rgba(230,192,104,.18)}
+.act{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px}
+.btn{font:700 clamp(20px,2.4vw,34px) 'Cormorant Garamond',Georgia,serif;color:var(--c);border:1px solid rgba(230,192,104,.55);background:rgba(0,0,0,.2);border-radius:12px;padding:16px;cursor:pointer}
+.btn.on{background:rgba(230,192,104,.25)}.btn.go{background:linear-gradient(var(--c),#e9dfc6);color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;grid-column:1/-1}
+.hint{grid-column:1/-1;text-align:center;opacity:.8;font-family:'Sarabun',sans-serif;font-size:.85em;line-height:1.8}
+kbd{border:1px solid rgba(230,192,104,.6);border-radius:5px;padding:1px 7px;background:rgba(0,0,0,.25);font-family:inherit}
+.lb{display:flex;gap:10px;align-items:stretch;border-top:1px solid rgba(230,192,104,.3);padding-top:10px;margin-top:auto}
+.lb .t{flex:1;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid rgba(230,192,104,.28);background:rgba(0,0,0,.18);font-size:.95em}
+.rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#3a0a0c;background:#bbb;flex:none}
+.lb b{display:block;font-size:1.25em;color:var(--g)}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--c);color:var(--ink);border-radius:12px;padding:10px 26px;font:700 clamp(20px,2.6vw,36px) 'Cormorant Garamond',serif;box-shadow:0 10px 40px rgba(0,0,0,.5);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+#toast.s{opacity:1}
+@media(max-width:820px){.row3,.act{grid-template-columns:1fr}.teams,.pick{grid-template-columns:repeat(3,1fr)}.lb{flex-wrap:wrap}.lb .t{flex:1 1 30%}}
+</style><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body>
+<div id="app"></div><div id="toast"></div>
+<script>
+"use strict";
+const ROOM="island-auction-CHANGE-ME-2026",HOST_PIN="";/* ROOM: ตั้งเป็นชื่อเฉพาะของคุณ (a-z 0-9 -) · HOST_PIN: ใส่รหัสถ้าต้องการ */
+const Q=[
+{g:"Gallery 1 · The Mysterious Beast",d:"EASY",v:300,q:"What did the small boy claim to have seen in the woods?",a:"A beastie that looked like a large snake."},
+{g:"Gallery 1 · The Mysterious Beast",d:"MEDIUM",v:500,q:"Why did Piggy speak on behalf of the small boy?",a:"Because the other boys’ laughter made the small boy unable to speak."},
+{g:"Gallery 2 · The Conflict of Leadership",d:"EASY",v:300,q:"What did Jack promise to do if there really was a snake on the island?",a:"He would hunt it and kill it."},
+{g:"Gallery 2 · The Conflict of Leadership",d:"MEDIUM",v:500,q:"Why did Ralph become annoyed when talking about the beast?",a:"Because some of the younger boys were still afraid of the beast despite his explanations."},
+{g:"Gallery 2 · The Conflict of Leadership",d:"HARD",v:800,q:"How were Ralph’s and Jack’s approaches to the beast different?",a:"Ralph tried to convince the boys that the beast did not exist, while Jack promised to hunt and kill it if it existed."},
+{g:"Gallery 3 · The Hope of Rescue",d:"EASY",v:300,q:"What two things did Ralph say the boys wanted?",a:"They wanted to have fun and to be rescued."},
+{g:"Gallery 3 · The Hope of Rescue",d:"MEDIUM",v:500,q:"Why did Ralph believe that their island would eventually be found?",a:"Because his father told him that there were no unknown islands left, and Ralph said that the Queen had maps of all the islands in the world."},
+{g:"Gallery 4 · The Race to the Mountain",d:"EASY",v:300,q:"Why did Ralph suggest making a fire on top of the mountain?",a:"To create smoke so that passing ships could notice them."},
+{g:"Gallery 4 · The Race to the Mountain",d:"HARD",v:800,q:"What did Piggy think about the other boys’ behaviour? Why?",a:"He thought they were childish because they rushed towards the mountain without listening to Ralph or planning carefully.",ev:"Evidence: “Acting like a crowd of kids!”"},
+{g:"Final Challenge · All Galleries",d:"HARD",v:800,q:"Which statement best summarises the entire reading passage?",ch:["A. The boys explore the island to discover new animals.","B. Ralph and Jack work together without any disagreements.","C. The boys struggle with fear, leadership and the hope of being rescued.","D. The boys successfully escape from the island by making a fire."],a:"C. The boys struggle with fear, leadership and the hope of being rescued."}];
+let N=6;const MAXN=10,START=100,SEC=30,$=s=>document.querySelector(s),num=x=>Math.max(0,Math.floor(+x||0)),fmt=n=>n.toLocaleString('en-US');
+let S={q:0,st:'lobby',b:{},cur:null,bal:Array(12).fill(1000),sel:0,msg:'',p:0},end=0,pl=0,isHost=true,room=null,me=0,hist=[],pend=0,snd=true,lastG=null,tT=0;
+function beep(f=660,d=.12){if(!snd)return;try{const a=beep.a||(beep.a=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(tT);tT=setTimeout(()=>e.className='',2600)}
+function left(){if(S.st!=='bid')return S.st==='ready'?SEC*1000:0;return S.p?pl:Math.max(0,end-Date.now())}
+/* ---------- host logic ---------- */
+const owner={},conns=[];let sconn=null;
+function bc(m){conns.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
+function pub(){if(!isHost)return;bc({t:"s",g:{n:N,q:S.q,st:S.st,b:S.b,c:S.cur,bal:S.bal,sel:S.sel,msg:S.msg,p:S.p,l:S.st==="bid"?left():null,tk:Object.values(owner),k:Date.now()}})}
+function upd(){render();pub()}
+function next(){const s=S.st;if(s==='lobby'){S.st='ready'}else if(s==='ready'){S={...S,st:'bid',b:{},cur:null,sel:0,msg:'',p:0};end=Date.now()+SEC*1000;beep(520)}
+ else if(s==='bid'){S.st='closed';S.p=0;S.sel=S.cur?S.cur.t:0;beep(300,.3)}
+ else if(s==='closed'){S.st='ans'}
+ else if(s==='ans'){if(S.q>=Q.length-1)S.st='end';else{S.q++;S.st='ready';S.b={};S.cur=null;S.sel=0;S.msg=''}}
+ upd()}
+function judge(ok){if(!(S.st==='closed'||S.st==='ans')||!S.sel)return toast('กดเลข 1–6 เพื่อเลือกทีมก่อน');const v=Q[S.q].v;hist.push({bal:S.bal.slice(),sel:S.sel});
+ const i=S.sel-1;S.bal[i]=Math.max(0,S.bal[i]+(ok?v:-v));S.msg=`Team ${S.sel}  ${ok?'+':'−'}${v} IC`;toast(S.msg);beep(ok?880:200,.35);if(!ok)S.sel=0;upd()}
+function undo(){const h=hist.pop();if(!h)return;S.bal=h.bal;S.sel=h.sel;S.msg='Undo';upd()}
+function placeBid(t,a){if(S.st!=='bid'||S.p)return false;a=num(a);if(t<1||t>N||a<START||a>S.bal[t-1]||a<=(S.cur?S.cur.a:0))return false;S.b[t]=a;S.cur={t,a};beep(700);upd();return true}
+function setSel(t){S.sel=S.sel===t?0:t;upd()}
+function setN(n){if(S.st!=='lobby'||!isHost)return;N=Math.min(MAXN,Math.max(2,n));upd()}
+function pause(){if(S.st!=='bid')return;if(S.p){end=Date.now()+pl;S.p=0}else{pl=left();S.p=1}upd()}
+/* ---------- remote state (team devices) ---------- */
+function apply(g){N=Math.min(MAXN,Math.max(2,num(g.n)||6));if(me>N){me=0}const b={};for(let t=1;t<=N;t++)if(g.b&&g.b[t])b[t]=num(g.b[t]);
+ S={q:Math.min(Q.length-1,num(g.q)),st:['lobby','ready','bid','closed','ans','end'].includes(g.st)?g.st:'ready',b,cur:g.c?{t:num(g.c.t),a:num(g.c.a)}:null,bal:Array.from({length:12},(_,i)=>num(g.bal&&g.bal[i])),sel:num(g.sel),msg:String(g.msg||'').slice(0,60),p:g.p?1:0};
+ if(S.p)pl=num(g.l);else end=Date.now()+num(g.l);const prev=lastG;lastG=g;if(!prev||prev.st!==g.st||prev.q!==g.q||(prev.c&&prev.c.a)!==(g.c&&g.c.a))pend=0;
+ if(S.msg&&(!prev||prev.msg!==g.msg))toast(S.msg);render()}
+
+function taken(t){return isHost?Object.values(owner).includes(t):!!(lastG&&(lastG.tk||[]).includes(t)&&me!==t)}
+function pickTeam(t){me=t;if(sconn&&sconn.open)sconn.send({t:"join",team:t});render()}
+function base(){return S.cur?S.cur.a:0}
+function myBid(){const a=pend||Math.max(START,base()+50);if(isHost)return;if(!sconn||!sconn.open)return toast("ยังไม่ได้เชื่อมต่อ");sconn.send({t:"bid",a});beep(700);pend=0}
+/* ---------- render ---------- */
+function render(){const q=Q[S.q],st=S.st,show=st==='bid'||st==='closed'||st==='ans',lead=S.cur?S.cur.t:0;
+ let h=`<header><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E6C068" stroke-width="1.4"><path d="M12 22c0-6 1-9 3-13M12 9c-3-4-7-3-9-1M12 9c1-4 5-6 9-4M12 9c-1-3-3-6-6-6M12 9c3-2 6-1 8 2M4 22h16"/></svg><h1 class="cz">The Island Auction</h1><i>· Lord of the Flies Reading Challenge</i><span class="sp"></span>
+ <span class="pill">Question ${S.q+1} / ${Q.length}</span><button class="pill" onclick="snd=!snd;this.textContent=snd?'🔊':'🔇'">${snd?'🔊':'🔇'}</button><button class="pill" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button><span class="pill cz" style="font-size:.7em">${isHost?'Host'+(room?' · Live':' · Local'):'Team '+(me||'?')}</span></header>`;
+ if(st==='wait'||(!isHost&&!lastG))h+=`<div class="card qbox" style="background:none;color:var(--c);border:0;outline:0"><h2>${room?'Waiting for the host…':'กำลังเชื่อมต่อ…'}</h2></div>`;
+ else if(st==='lobby'){h+=`<div class="qbox"><h2 class="cz" style="letter-spacing:.1em">Team Registration</h2><div style="font-size:1.4em">${isHost?'รอดูจำนวนทีมหน้างาน แล้วกด + / − ปรับจำนวนทีม จากนั้นกด Enter เพื่อเริ่มเกม':'รอครูเริ่มเกม · เลือกทีมของคุณด้านล่าง'}</div><div class="big" style="color:var(--r)">${N} TEAMS</div>${isHost?'<div><button class="btn" onclick="setN(N-1)">−</button> <button class="btn" onclick="setN(N+1)">+</button></div>':''}</div>`}
+ else if(st==='end'){const o=S.bal.slice(0,N).map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]);h+=`<div class="qbox"><h2 class="cz" style="letter-spacing:.1em">Game Over</h2><h2 style="color:var(--r)">🏆 Team ${o[0][1]} wins · ${fmt(o[0][0])} IC</h2></div>`}
+ else{h+=`<div class="card meta"><span class="badge cz">${q.d}</span><span style="font-size:1.25em">${q.g.replace(' · ','  ·  ')}</span><span class="val cz" style="font-size:.8em">Question value: <b>${fmt(q.v)} IC</b></span></div>
+ <div class="qbox">${show?`<h2>${q.q}</h2>${q.ch?`<div class="ch">${q.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}`:`<h2 class="cz" style="letter-spacing:.12em">Get ready…</h2><div style="font-size:1.3em;font-style:italic">Question ${S.q+1} is worth ${fmt(q.v)} IC</div>`}
+ ${st==='ans'?`<div class="ans">✓ ${q.a}${q.ev?`<small>${q.ev}</small>`:''}</div>`:''}</div>
+ <div class="row3"><div class="card box"><div class="cream"><div class="cz" style="font-size:.8em">Starting bid</div><div class="big">${START} IC</div></div></div>
+ <div class="card box"><div class="cz" style="font-size:.85em">${st==='closed'||st==='ans'?'Winning bid':'Current bid'}</div><div class="big gold">${S.cur?fmt(S.cur.a)+' IC':'—'}</div><div style="font-size:1.6em;font-style:italic">${S.cur?'Team '+S.cur.t:(st==='bid'?'Awaiting first bid':'')}</div></div>
+ <div class="card box"><div class="cream"><div class="cz" style="font-size:.8em">Time remaining</div><div class="big" id="tm">00:30</div><div class="bar"><div id="bar" style="width:100%"></div></div></div></div></div>`}
+ h+=`<div class="teams">`+Array.from({length:N},(_,i)=>{const t=i+1;return`<div class="tm ${lead===t&&show?'lead':''} ${S.sel===t&&isHost?'sel':''} ${me===t&&!isHost?'me':''}" ${isHost?`onclick="setSel(${t})" style="cursor:pointer"`:''}><small>${t} · TEAM ${t}</small><b>${S.b[t]?fmt(S.b[t])+' IC':(st==='lobby'&&taken(t)?'✓ พร้อม':'—')}</b></div>`}).join('')+`</div>`;
+ if(isHost)h+=`<div class="act"><div class="hint"><kbd>+</kbd>/<kbd>−</kbd> จำนวนทีม (ก่อนเริ่มเกม) · <kbd>Enter</kbd>/<kbd>Space</kbd> ขั้นต่อไป (เริ่มโจทย์ → ปิดประมูล → เฉลย → ข้อถัดไป) · <kbd>1</kbd>–<kbd>0</kbd> เลือกทีม (0 = ทีม 10)ที่จะตัดสิน · <kbd>Y</kbd> ตอบถูก (+${fmt(Q[S.q].v)} IC) · <kbd>W</kbd> ตอบผิด (−${fmt(Q[S.q].v)} IC)<br><kbd>Shift</kbd>+<kbd>เลขทีม</kbd> ประมูลแทนทีม (+50) · <kbd>P</kbd> หยุดเวลา · <kbd>U</kbd> ย้อนคะแนน · <kbd>F</kbd> เต็มจอ</div></div>`;
+ else if(!me)h+=`<div class="act"><div class="hint" style="font-size:1.2em">เลือกทีมของคุณ (1 เครื่อง ต่อ 1 ทีม)</div><div class="pick">${Array.from({length:N},(_,i)=>`<button class="btn" ${taken(i+1)?'disabled':''} onclick="pickTeam(${i+1})">Team ${i+1}</button>`).join('')}</div></div>`;
+ else{const ok=S.st==='bid'&&!S.p,mn=Math.max(START,base()+50),p=pend||mn,can=ok&&p<=S.bal[me-1]&&lead!==me;
+ h+=`<div class="act"><button class="btn ${pend===Math.max(START,base()+50)?'on':''}" ${ok?'':'disabled'} onclick="pend=Math.max(${START},base()+50);render()">+50 IC</button><button class="btn ${pend===Math.max(START,base()+100)?'on':''}" ${ok?'':'disabled'} onclick="pend=Math.max(${START},base()+100);render()">+100 IC</button><button class="btn go" ${can?'':'disabled'} onclick="myBid()">🔨 BID NOW · ${fmt(p)}</button></div>`}
+ const o=S.bal.slice(0,N).map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]),col=['#E6C068','#C9CED6','#CD8A57'];
+ h+=`<div class="lb"><div class="pill cz" style="align-self:center;cursor:default">Leaderboard</div>${o.map((x,i)=>`<div class="t"><span class="rk" style="background:${col[i]||'transparent;color:#F6F3EA;border:1px solid #E6C068'}">${i+1}</span><div class="cz" style="font-size:.78em">Team ${x[1]}<b style="font-family:'Cormorant Garamond',serif;letter-spacing:0">${fmt(x[0])} IC</b></div></div>`).join('')}</div>`;
+ $('#app').innerHTML=h;tick()}
+function tick(){const e=$('#tm');if(!e)return;const l=left(),s=Math.ceil(l/1000);e.textContent='00:'+String(s).padStart(2,'0');$('#bar').style.width=Math.min(100,l/(SEC*10))+'%';
+ if(isHost&&S.st==='bid'&&!S.p&&l<=0)next()}
+setInterval(tick,250);
+addEventListener('keydown',e=>{if(!isHost||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase(),d=/^(Digit|Numpad)([0-9])$/.exec(e.code);
+ if(d){e.preventDefault();const t=+d[2]||10;if(t>N)return;return e.shiftKey?placeBid(t,Math.max(START,base()+50)):setSel(t)}
+ if(S.st==='lobby'&&k.length===1&&'+=-'.includes(k)){setN(N+(k==='-'?-1:1));return}if(k==='enter'||k===' '||k==='arrowright'){e.preventDefault();next()}else if(k==='y')judge(true);else if(k==='w'||k==='x')judge(false);else if(k==='p')pause();else if(k==='u')undo();else if(k==='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+isHost=new URLSearchParams(location.search).has('host');
+function again(f){if(again.t)return;again.t=setTimeout(()=>{again.t=0;f()},3000)}
+function joinHost(){const p=new Peer();p.on('open',()=>{const c=p.connect(ROOM,{reliable:true});sconn=c;
+ c.on('open',()=>{room=true;if(me)c.send({t:'join',team:me});render()});
+ c.on('data',m=>{if(m&&m.t==='s')apply(m.g);else if(m&&m.t==='no'){me=0;toast('ทีมนี้มีคนเลือกแล้ว');render()}});
+ c.on('close',()=>{room=false;sconn=null;render();try{p.destroy()}catch(e){}again(joinHost)})});
+ p.on('error',()=>{room=false;render();try{p.destroy()}catch(e){}again(joinHost)})}
+function startHost(){const p=new Peer(ROOM);
+ p.on('open',()=>{room=true;render();setInterval(pub,5000)});
+ p.on('error',e=>toast(e.type==='unavailable-id'?'มีหน้า Host เปิดอยู่แล้ว ปิดแท็บเก่าก่อน':'เชื่อมต่อไม่ได้: '+e.type));
+ p.on('connection',c=>{conns.push(c);c.on('open',pub);
+  c.on('data',m=>{m=m||{};if(m.t==='join'){const t=num(m.team);if(t>=1&&t<=N&&!Object.entries(owner).some(([k,v])=>v===t&&k!==c.peer))owner[c.peer]=t;else c.send({t:'no'});pub();render()}
+   else if(m.t==='bid'){const t=owner[c.peer];if(t)placeBid(t,m.a)}});
+  c.on('close',()=>{const i=conns.indexOf(c);if(i>=0)conns.splice(i,1);delete owner[c.peer];pub();render()})})}
+if(isHost&&HOST_PIN&&prompt('PIN ครู')!==HOST_PIN){document.body.textContent='PIN ไม่ถูกต้อง'}
+else{if(!isHost)S.st='wait';render();if(typeof Peer==='undefined')toast('โหลด PeerJS ไม่ได้ (ตรวจอินเทอร์เน็ต)');else isHost?startHost():joinHost()}
+
+</script></body></html>
